@@ -1,4 +1,81 @@
+<%= stylesheet_link_tag "reservation_edit", "data-turbo-track": "reload" %>
 
+<body>
+<div class="reservation-edit-container">
 
+<div class="reservation-list">
+    <h3 class="edit-title">再予約する</h3>
 
-<h3>再予約</h3>
+    <div class="">
+        <%= image_tag @reservation.room.image, class: "reservation-image" if @reservation.room.image.attached? %>
+        <div class="reservation-details">
+            <div class="show-top">
+                <p class="show-name"><%= @reservation.room.name %></p>
+                <p class="show-fee">￥<%= @reservation.room.fee.to_fs(:delimited) %>~</p>
+            </div>
+            <p class="show-addres"><%= @reservation.room.adress %></p>
+            <span class="room-star">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+            </span>
+            <p class="show-instruction"><%= @reservation.room.introduction %></p>
+
+            <% if @reservation.errors.any? %>
+                <div id="error_explanation">
+                    <h2><%= @reservation.errors.count %>件のエラーが発生しました:</h2>
+                    <ul>
+                        <% @reservation.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                        <% end %>
+                        </ul>
+                </div>
+            <% end %>
+
+            <div class="show-to-reservation">
+                <div class="re-reservation-box">
+                    <%= form_with model: @reservation, url: reservation_path(@reservation), method: :patch, data: { turbo: false }, local: true do |f| %>
+                        <ul class="ul-reservation">
+                            <li class="li-reservation">
+                                <div class="show-reservation-detail">
+                                    <%= f.label :checkin ,"チェックイン", :class =>"form-label" %>
+                                    <%= f.date_field :checkin, :class =>"form-text" %>
+                                </div>
+                            </li>
+
+                            <li class="li-reservation">
+                                <div class="show-reservation-detail">
+                                    <%= f.label :checkout ,"チェックアウト", :class =>"form-label" %>
+                                    <%= f.date_field :checkout, :class =>"form-text" %>
+                                </div>
+                            </li>
+
+                            <li class="li-reservation">
+                                <div class="show-reservation-detail">
+                                    <%= f.label :people ,"人数", :class =>"form-label" %>
+                                    <%= f.number_field :people, placeholder: "0", :class =>"form-text" %>
+                                </div>
+                            </li>
+                        </ul>
+                    
+                        <div>
+                            <ul class="ul">
+                                <li><%= f.submit "再予約する", :class => "re-reservation" %></li>
+                                <li><%= link_to "キャンセル",  reservations_index_path, :class => "cansel" %></li>
+                            </ul>
+                        </div>
+                    <% end %>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</div>
+<%= render "shared/footer" %>
+</body>
+
+<script>$('.datepicker').datepicker();</script>

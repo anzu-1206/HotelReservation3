@@ -32,6 +32,7 @@ Rails.application.config.assets.precompile += %w( users_new.css )
 Rails.application.config.assets.precompile += %w( user_account_setting.css )
 
 Rails.application.config.assets.precompile += %w( reservations_index.css )
+Rails.application.config.assets.precompile += %w( reservation_edit.css )
 Rails.application.config.assets.precompile += %w( confirm.css )
 
 Rails.application.config.assets.precompile += %w( script.js )

@@ -26,6 +26,7 @@
                                                         <td class="td"><%= room.introduction %></td>
                                                         <td class="td">￥<%= room.fee.to_fs(:delimited) %>~</td>
                                                         <td class="td"><%= room.created_at.to_fs(:datetime_jp) %></td>
+                                                        <td class="td"><%= link_to "編集", rooms_edit_path(room) %></td>
                                                         <td class="td"><%= link_to "削除", "/rooms/#{room.id}", data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？",} %></td>
                                                 </tr>
                                         <% end %>

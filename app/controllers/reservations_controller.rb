@@ -31,6 +31,11 @@ class ReservationsController < ApplicationController
 
   def update
     @reservation = Reservation.find(params[:id])
+    @user = current_user
+    @reservation.user_id = @user.id
+
+
+
     if @reservation.update(reservation_params)
       flash[:notice] = "再予約が完了しました"
       redirect_to reservations_index_path
