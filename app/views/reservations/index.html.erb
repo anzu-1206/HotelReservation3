@@ -1,0 +1,56 @@
+<%= stylesheet_link_tag "reservations_index", "data-turbo-track": "reload" %>
+
+<body>
+<div class="search-for">
+
+    <div class="show-details">
+    <h3>予約済み一覧</h3>
+
+    <table class="reservation-data">
+        <thead>
+            <tr class="tr">
+                <th class="th">画像</th>
+                <th class="th">施設名</th>
+                <th class="th">紹介文</th>
+                <th class="th">合計料金</th>
+                <th class="th">チェックイン</th>
+                <th class="th">チェックアウト</th>
+                <th class="th">予約確定日時</th>
+                <th class="th"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% @reservations.each do |reservation| %>
+                <tr>
+                    <td class="td"><%= image_tag reservation.room.image, size: "100x100" if reservation.room.image.attached? %></td>
+                    <td class="td"><%= link_to reservation.room.name, rooms_show_path(reservation.room) %></td>
+                    <td class="td"><%= reservation.room.introduction %></td>
+                    <td class="td">￥<%= reservation.total_price.to_fs(:delimited) %></td>
+                    <td class="td"><%= reservation.checkin.strftime('%Y/%m/%d') %></td>
+                    <td class="td"><%= reservation.checkout.strftime('%Y/%m/%d') %></td>
+                    <td class="td"><%= reservation.created_at.to_fs(:datetime_jp) %></td>
+                    <td class="td">
+                        <div class="dropdown-button">
+                            <button class="index-dropdown">
+                                <svg class="dropdown-svg" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 16.495c1.242 0 2.25 1.008 2.25 2.25s-1.008 2.25-2.25 2.25-2.25-1.008-2.25-2.25 1.008-2.25 2.25-2.25zm0-6.75c1.242 0 2.25 1.008 2.25 2.25s-1.008 2.25-2.25 2.25-2.25-1.008-2.25-2.25 1.008-2.25 2.25-2.25zm0-6.75c1.242 0 2.25 1.008 2.25 2.25s-1.008 2.25-2.25 2.25-2.25-1.008-2.25-2.25 1.008-2.25 2.25-2.25z"/></svg>
+                            </button>
+                            <div class="index-dropdown-contents">
+                                <ul class="dropdown-ul">
+                                    <li class="dropdown-menu"><%= link_to "再予約", reservations_edit_path(reservation.id) %></li>
+                                    <li class="dropdown-menu menu-delete"><%= link_to "予約を削除", "/reservations/#{reservation.id}", data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？"} %></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+    </div>
+
+<%= render "shared/footer" %>
+
+</div>
+</body>
+

@@ -1,0 +1,88 @@
+<%= stylesheet_link_tag "rooms_show", "data-turbo-track": "reload" %>
+
+<body>
+<div class="search-for">
+
+<%= render "shared/search" %>
+
+<div class="room-list">
+    <div>
+        <a class="back-to" href="/rooms/search_for">
+            <svg class="back-image" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m9.474 5.209s-4.501 4.505-6.254 6.259c-.147.146-.22.338-.22.53s.073.384.22.53c1.752 1.754 6.252 6.257 6.252 6.257.145.145.336.217.527.217.191-.001.383-.074.53-.221.293-.293.294-.766.004-1.057l-4.976-4.976h14.692c.414 0 .75-.336.75-.75s-.336-.75-.75-.75h-14.692l4.978-4.979c.289-.289.287-.761-.006-1.054-.147-.147-.339-.221-.53-.221-.191-.001-.38.071-.525.215z" fill-rule="nonzero"/></svg>
+            <p class="back-text">戻る</p>
+        </a>
+    </div>
+    <div class="">
+        <%= image_tag @room.image, class: "show-image" if @room.image.attached? %>
+        <div class="show-details">
+            <div class="show-top">
+                <p class="show-name"><%= @room.name %></p>
+                <p class="show-fee">￥<%= @room.fee.to_fs(:delimited) %>~</p>
+            </div>
+            <p class="show-addres"><%= @room.adress %></p>
+            <span class="room-star">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+                <img class="star-img" src="https://rails-02-sample.herokuapp.com/assets/room/star-1544f5d9e9846039b88b7afca69bdd007b6a36405fbbbfaf4e1faba106f5a0b4.svg">
+            </span>
+            <p class="show-instruction"><%= @room.introduction %></p>
+
+            <% if @reservation.errors.any? %>
+                <div id="error_explanation">
+                    <h2><%= @reservation.errors.count %>件のエラーが発生しました:</h2>
+                    <ul>
+                        <% @reservation.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                        <% end %>
+                        </ul>
+                </div>
+            <% end %>
+
+            <div class="show-to-reservation">
+                <div class="reservation-box">
+                    <%= form_with model: @reservation, url: confirm_reservations_path(room_id: @room.id), method: :post, data: { turbo: false } do |f| %>
+                        <%= f.hidden_field :room_id, value: @room.id %>
+                        <ul class="ul-reservation">
+                            <li class="li-reservation">
+                                <div class="show-reservation-detail">
+                                    <%= f.label :checkin ,"チェックイン", :class =>"form-label" %>
+                                    <%= f.date_field :checkin, :class =>"form-text" %>
+                                </div>
+                            </li>
+
+                            <li class="li-reservation">
+                                <div class="show-reservation-detail">
+                                    <%= f.label :checkout ,"チェックアウト", :class =>"form-label" %>
+                                    <%= f.date_field :checkout, :class =>"form-text" %>
+                                </div>
+                            </li>
+
+                            <li class="li-reservation">
+                                <div class="show-reservation-detail">
+                                    <%= f.label :people ,"人数", :class =>"form-label" %>
+                                    <%= f.number_field :people, placeholder: "0", :class =>"form-text" %>
+                                </div>
+                            </li>
+                        </ul>
+                    
+                        <% if admin_signed_in? %>
+                            <%= f.submit "予約する", :class =>"show-reservation" %>
+                        <% else %>
+                            <%= link_to "ログイン", new_admin_session_path, :class =>"show-login" %>
+                        <% end %>
+                    <% end %>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%= render "shared/footer" %>
+
+</div>
+</body>
+
+<script>$('.datepicker').datepicker();</script>

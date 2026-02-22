@@ -1,0 +1,91 @@
+body {
+    background-color: white;
+}
+
+.room-list {
+    padding: 40px 32px 0;
+    margin-bottom: 260px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.room-number {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    margin-bottom: 24px;
+    margin-top: 0;
+}
+.search-result {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 32px;
+    padding-left: 0;
+    margin: 0;
+    width: 100%;
+}
+.room {
+    display: flex;
+    flex-direction: column;
+    border-radius: 25px;
+    background-color: #fff8f1;
+    width: calc((100% - 64px) / 3);
+}
+.room-image {
+    aspect-ratio: 16 / 9;
+    border-radius: 26px 26px 0px 0px;
+    object-fit: cover;
+    width: 100%;
+}
+.room-details {
+    padding: 40px 24px;
+}
+.room-name {
+    color: #767e86;
+    font-size: 24px;
+    line-height: 28px;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+.room-addres {
+    color: #767e86;
+    font-size: 14px;
+    line-height: 21px;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+.room-instruction {
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 24px;
+    margin-top: 0;
+}
+.room-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.room-fee {
+    color: #ff7757;
+    font-family: "Lato", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 39px;
+    margin: 0;
+}
+.to-detail {
+    border-radius: 15px;
+    padding: 0 20px;
+    background-color: #ff7757;
+    color: white;
+    font-size: 16px;
+    line-height: 55px;
+    font-weight: 500;
+    height: 58px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}

@@ -6,6 +6,7 @@
 
 # Ignore bundler config.
 /.bundle
+/vendor/bundle
 
 # Ignore the default SQLite database.
 /db/*.sqlite3
@@ -29,6 +30,14 @@
 /public/assets
 .byebug_history
 
+# Ignore node_modules
+/node_modules
+
 # Ignore master key for decrypting credentials and more.
 /config/master.key
-vendor/
+
+/public/packs
+/public/packs-test
+/yarn-error.log
+yarn-debug.log*
+.yarn-integrity

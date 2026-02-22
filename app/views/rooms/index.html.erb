@@ -1,0 +1,59 @@
+<%= stylesheet_link_tag "rooms_index", "data-turbo-track": "reload" %>
+
+<body>
+
+<section class="top">
+    <div class="container">
+        <h2 class="top-message">
+            Potepan Shareで<br>
+            まだ体験したことのない<br>
+            旅をしよう
+        </h2>
+        <%= search_form_for @q, url: rooms_search_for_path do |f| %>
+            <div class="search_box">
+                <%= f.text_field :adress_cont, placeholder: "エリア名を入力", :class =>"search-area" %>
+                <%= f.submit "検索", :class =>"submit" %>
+            </div>
+        <% end %>
+    </div>
+</section>
+
+<section class="container">
+    <div class="recommend-area">
+        <h2 class="area-title">おすすめのエリア</h2>
+        <div class="area-list">
+            <%= link_to rooms_search_for_path(q: {adress_cont: '東京'}), :class => "area tokyo" do %>
+                <span class="area-name area-name-ja">東京</span>
+                <span class="area-name area-name-en">
+                    <img src="">
+                    Tokyo
+                </span>
+            <% end %>
+            <%= link_to rooms_search_for_path(q: {adress_cont: '大阪'}), :class => "area osaka" do %>
+                <span class="area-name area-name-ja">大阪</span>
+                <span class="area-name area-name-en">
+                    <img src="">
+                    Osaka
+                </span>
+            <% end %>
+            <%= link_to rooms_search_for_path(q: {adress_cont: '京都'}), :class => "area kyoto" do %>
+                <span class="area-name area-name-ja">京都</span>
+                <span class="area-name area-name-en">
+                    <img src="">
+                    Kyoto
+                </span>
+            <% end %>
+            <%= link_to rooms_search_for_path(q: {adress_cont: '札幌'}), :class => "area sapporo" do %>
+                <span class="area-name area-name-ja">札幌</span>
+                <span class="area-name area-name-en">
+                    <img src="">
+                    Sapporo
+                </span>
+            <% end %>
+        </div>
+    </div>
+</section>
+
+<%= render "shared/footer" %>
+
+</body>

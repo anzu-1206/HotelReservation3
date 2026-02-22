@@ -1,0 +1,11 @@
+<%= stylesheet_link_tag "search", "data-turbo-track": "reload" %>
+
+<div class="search-rooms">
+    <%= search_form_for @q, url: rooms_search_for_path do |f| %>
+        <div class="search-box">
+            <%= f.text_field :adress_cont, placeholder: "エリア名を入力", :class =>"search-text" %>
+            <%= f.text_field :name_or_adress_cont, placeholder: "キーワードを入力", :class =>"search-text" %>
+            <button class="button"><%= f.submit "検索", :class =>"search-button" %></button>
+        </div>
+    <% end %>
+</div>

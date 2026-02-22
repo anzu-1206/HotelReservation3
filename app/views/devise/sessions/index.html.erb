@@ -1,0 +1,21 @@
+<%= stylesheet_link_tag "users_index", "data-turbo-track": "reload" %>
+
+<body>
+
+<div class="login">
+    <div class="signup">
+        <h1>会員情報</h1>
+        <table>
+            <tr>
+                <th>メールアドレス</th>
+                <td><%= current_admin.email %></td>
+            </tr>
+            <tr>
+                <th>お名前</th>
+                <td><%= current_admin.name %></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>

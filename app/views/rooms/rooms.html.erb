@@ -1,0 +1,40 @@
+<%= stylesheet_link_tag "reservations_index", "data-turbo-track": "reload" %>
+
+<body>
+        <div class="search-for">
+
+                <div class="show-details">
+                        <h3>登録済み一覧</h3>
+
+                        <table class="reservation-data">
+                                <thead>
+                                        <tr class="tr">
+                                                <th class="th">画像</th>
+                                                <th class="th">施設名</th>
+                                                <th class="th">紹介文</th>
+                                                <th class="th">料金</th>
+                                                <th class="th">作成日</th>
+                                                <th class="th"></th>
+                                        </tr>
+                                </thead>
+
+                                <tbody>
+                                        <% @rooms.each do |room| %>
+                                                <tr>
+                                                        <td class="td"><%= image_tag room.image, size: "100x100" if room.image.attached? %></td>
+                                                        <td class="td"><a href=""><%= room.name %></a></td>
+                                                        <td class="td"><%= room.introduction %></td>
+                                                        <td class="td">￥<%= room.fee.to_fs(:delimited) %>~</td>
+                                                        <td class="td"><%= room.created_at.to_fs(:datetime_jp) %></td>
+                                                        <td class="td"><%= link_to "削除", "/rooms/#{room.id}", data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？",} %></td>
+                                                </tr>
+                                        <% end %>
+                                </tbody>
+                        </table>
+
+                </div>
+
+                <%= render "shared/footer" %>
+
+        </div>
+</body>

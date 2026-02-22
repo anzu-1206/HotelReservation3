@@ -1,0 +1,33 @@
+<%= stylesheet_link_tag "users_index", "data-turbo-track": "reload" %>
+
+<body>
+
+<div class="login">
+    <div class="signup">
+
+        <%= form_with model: resource, url: session_path(resource_name), local: true, data: { turbo: false } do |f| %>
+
+            <div class="login-table">
+                <h3 class="signin-title">ログイン</h3>
+
+                <div class="login-form">
+                    <label><%= f.label :email ,"メールアドレス" %></label>
+                    <%= f.email_field :email, placeholder: "メールアドレスを入力", :class =>"form-text" %>
+                </div>
+
+                <div class="login-form">
+                    <label><%= f.label :password ,"パスワード" %></label>
+                    <%= f.password_field :password, placeholder: "パスワードを入力", :class =>"form-text" %>
+                </div>
+
+            <div class="submit-form">
+                <ul class="buttons">
+                    <li><%= f.submit "ログイン", data: { turbo: false }, :class =>"submit"%></li>
+                    <li class="li-login"><%= link_to "新しいアカウントを作成", new_user_registration_path, data: { turbo: false }, :class =>"to-login" %></li>
+                </ul>
+            </div>
+        <% end %>
+    </div>
+</div>
+
+</body>
