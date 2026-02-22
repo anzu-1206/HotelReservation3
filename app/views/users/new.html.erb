@@ -1,0 +1,35 @@
+<%= stylesheet_link_tag "users_new", "data-turbo-track": "reload" %>
+
+<body>
+
+<h3>ユーザー情報一覧</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>id</th>
+          <th>名前</th>
+          <th>メールアドレス</th>
+          <th>年齢</th>
+          <th>一言紹介</th>
+          <th>更新日</th>
+          <th>作成日</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @user.each do |user| %>
+          <tr>
+            <td><%= user.id %></td>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.age %></td>
+            <td><%= user.introduction %></td>
+            <td><%= user.updated_at %></td>
+            <td><%= user.created_at %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+</body>

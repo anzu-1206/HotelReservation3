@@ -1,0 +1,45 @@
+.search-rooms {
+    background-color: #dfe2e6;
+    height: 125px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search-box {
+    display: flex;
+    flex-direction: row;
+    margin: auto;
+    gap: 15px;
+    width: fit-content;
+}
+.search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.search-text {
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    color: #212529;
+    display: block;
+    font-size: 16px;
+    height: 45px;
+    font-weight: 400;
+    width: 285px;
+    padding: 6px 12px 6px 45px;
+}
+.button {
+    border: 1px solid #e0e0e0;
+    width: 100px;
+    padding: 0;
+}
+.search-button {
+    padding: 1px 6px;
+    font-size: 16px;
+    border: none;
+}
+.svg {
+    filter: invert(48%) sepia(9%) saturate(473%) hue-rotate(167deg) brightness(92%) contrast(86%);
+}

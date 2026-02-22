@@ -1,0 +1,64 @@
+<div class="all-new">
+<h2 class="name">
+    編集
+</h2>
+
+<div class="new-form">
+<%= form_with model: @room, url: "/rooms/#{@room.id}", local: true do |f| %>
+
+    <% if @room.errors.any? %>
+    <div id="error_explanation">
+        <h2><%= @room.errors.count %>件のエラーが発生しました:</h2>
+        <ul>
+            <% @room.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+            <% end %>
+        </ul>
+    </div>
+    <% end %>
+
+    <div class="table">
+        <div class="new-tr">
+            <ul class="must">
+                <li class="kome"><%= f.label :name ,"施設名", :class =>"form-name" %></li>
+                <li class="kome">*</li>
+            </ul>
+            <%= f.text_field :name, :class =>"form-text" %>
+        </div>
+
+                <div class="new-tr">
+                    <ul class="must">
+                        <li class="kome"><%= f.label :introduction ,"施設紹介", :class =>"form-name" %></li>
+                        <li class="kome">*</li>
+                    </ul>
+                    <%= f.text_field :introduction, :class =>"form-text" %>
+                </div>
+
+                <div class="new-tr">
+                    <ul class="must">
+                        <li class="kome"><%= f.label :fee ,"料金", :class =>"form-name" %></li>
+                        <li class="kome">*</li>
+                    </ul>
+                    <%= f.text_field :fee, :class =>"form-text" %>
+                </div>
+
+        <div class="new-tr">
+            <%= f.label :adress ,"住所", :class =>"form-name" %>
+            <%= f.text_field :adress, :class =>"form-text" %>
+        </div>
+
+        <div class="new-tr">
+            <%= f.label :image ,"画像", :class =>"form-name" %>
+            <%= f.file_field :image, accept: "image/*", :class =>"form-text" %>
+        </div>
+
+    </div>
+
+    <div>
+        <ul class="ul">
+            <li><%= link_to "キャンセル",  rooms_rooms_path %></li>
+            <li><%= f.submit "保存" %></li>
+        </ul>
+    </div>
+<% end %>
+</div>

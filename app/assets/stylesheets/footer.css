@@ -1,0 +1,18 @@
+.footer {
+    height: 465px;
+    background-color: #1c1d3b;
+    display: flex;
+    align-items: center;
+}
+.footer-contents {
+    display: flex;
+    flex-direction: column;
+    margin-top: 100px;
+    padding-left: 32px;
+}
+.footer-logo {
+    width: 295px;
+}
+.copyright {
+    color: white;
+}

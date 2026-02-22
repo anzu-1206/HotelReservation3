@@ -1,0 +1,32 @@
+<%= stylesheet_link_tag "rooms_search", "data-turbo-track": "reload" %>
+
+<body>
+<div class="search-for">
+
+<%= render "shared/search" %>
+
+<div class="room-list">
+    <p class="room-number"><%= "#{@q.result.count} 件が見つかりました。" %></p>
+    <ul class="search-result">
+        <% @q.result.each do |room| %>
+            <li class="room">
+                <%= image_tag room.image, class: "room-image" if room.image.attached? %>
+                <div class="room-details">
+                    <p class="room-name"><%= room.name %></p>
+                    <p class="room-addres"><%= room.adress %></p>
+                    <%=  %>
+                    <p class="room-instruction"><%= room.introduction %></p>
+                    <div class="room-footer">
+                        <p class="room-fee">￥<%= room.fee.to_fs(:delimited) %>~</p>
+                        <%= link_to "詳細はこちら", rooms_show_path(id: room.id), :class =>"to-detail" %>
+                    </div>
+                </div>
+            </li>
+        <% end %>
+    </ul>
+</div>
+
+<%= render "shared/footer" %>
+
+</div>
+</body>

@@ -1,0 +1,81 @@
+<%= stylesheet_link_tag "rooms_new", "data-turbo-track": "reload" %>
+
+<body>
+
+<div class="new">
+    
+    <% if @room.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= @room.errors.count %>件のエラーが発生しました:</h2>
+            <ul>
+                <% @room.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="new-table">
+        <h2 class="newroom-title">
+            施設登録
+        </h2>
+
+        <div class="new-form">
+            <%= form_with model: @room, local: true, html: { multipart: true } do |f| %>
+
+                <div class="table">
+                    <div class="new-form">
+                        <ul class="must">
+                            <li class="kome"><%= f.label :name ,"施設名", :class =>"form-name" %></li>
+                            <li class="kome">*</li>
+                        </ul>
+                        <%= f.text_field :name, placeholder: "ルーム名を入力", :class =>"form-text" %>
+                    </div>
+
+                    <div class="new-form">
+                        <ul class="must">
+                            <li class="kome"><%= f.label :introduction ,"施設紹介", :class =>"form-name" %></li>
+                            <li class="kome">*</li>
+                        </ul>
+                        <%= f.text_area :introduction, placeholder: "施設詳細を入力", :class =>"form-text" %>
+                    </div>
+
+                    <div class="new-form">
+                        <ul class="must">
+                            <li class="kome"><%= f.label :fee ,"料金", :class =>"form-name" %></li>
+                            <li class="kome">*</li>
+                        </ul>
+                        <%= f.text_field :fee, placeholder: "一日当たりの料金を入力", :class =>"form-text" %>
+                    </div>
+
+                    <div class="new-form">
+                        <ul class="must">
+                            <li class="kome"><%= f.label :adress ,"住所", :class =>"form-name" %></li>
+                            <li class="kome">*</li>
+                        </ul>
+                        <%= f.text_field :adress, placeholder: "住所を入力", :class =>"form-text" %>
+                    </div>
+
+                    <div class="new-form">
+                        <ul class="must">
+                            <li class="kome"><%= f.label :image ,"施設画像", :class =>"form-name" %></li>
+                            <li class="kome">*</li>
+                        </ul>
+                        <%= f.file_field :image, accept: "image/*", :class =>"form-text" %>
+                    </div>
+                </div>
+
+                <div class="submit-form">
+                    <ul class="buttons">
+                        <li><%= f.submit "保存", :class =>"submit" %></li>
+                        <li class="li-login"><%= link_to "キャンセル",  rooms_index_path, :class =>"to-login" %></li>
+                    </ul>
+                </div>
+            <% end %>
+        </div>
+    </div>
+</div>
+
+<%= render "shared/footer" %>
+
+</body>

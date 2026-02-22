@@ -1,0 +1,54 @@
+<%= stylesheet_link_tag "confirm", "data-turbo-track": "reload" %>
+
+<body>
+    <div class="confirm-container">
+
+        <div class="confirm-detail">
+            <h3 class="confirm-title">予約内容の確認</h3>
+
+            <div class="reservations-data">
+                <p class="confirm-lavel">チェックイン</p>
+                <p class="confirm-data"><%= @reservation.checkin.strftime('%Y/%m/%d') %></p>
+            </div>
+
+            <div class="reservations-data">
+                <p class="confirm-lavel">チェックアウト</p>
+                <p class="confirm-data"><%= @reservation.checkout.strftime('%Y/%m/%d') %></p>
+            </div>
+
+            <div class="reservations-data">
+                <p class="confirm-lavel">日数</p>
+                <p class="confirm-data"><%= (@reservation.checkout - @reservation.checkin).to_i %></p>
+            </div>
+
+            <div class="reservations-data">
+                <p class="confirm-lavel">人数</p>
+                <p class="confirm-data"><%= @reservation.people %>人</p>
+            </div>
+
+            <div class="reservations-data">
+                <p class="confirm-lavel">お支払い金額</p>
+                <p class="confirm-data total">￥<%= @reservation.total_price.to_fs(:delimited) %></p>
+            </div>
+
+            <p>上記内容で正しければ「確定」ボタンを押してください。</p>
+        </div>
+
+        <%= form_with model: @reservation, url: reservations_path, method: :post, local: true do |f| %>
+            <%= f.hidden_field :checkin %>
+            <%= f.hidden_field :checkout %>
+            <%= f.hidden_field :people %>
+            <%= f.hidden_field :total_price, value: @reservation.total_price %>
+            <%= f.hidden_field :room_id %>
+            <%= f.hidden_field :admin_id %>
+            <div class="submit-form">
+                <ul class="buttons">
+                    <li><%= f.submit "予約を確定", :class =>"submit"%></li>
+                    <li class="li-login"><%= link_to "キャンセル", rooms_show_path(@room), :class =>"to-login" %></li>
+                </ul>
+            </div>
+        <% end %>
+    </div>
+
+<%= render "shared/footer" %>
+</body>

@@ -1,0 +1,30 @@
+body {
+    background-color: white;
+}
+.confirm-container {
+    height: fit-content;
+    width: 702px;
+    padding: 40px 0 180px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.confirm-title {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 39px;
+}
+.reservations-data {
+    display: flex;
+    font-size: 16px;
+    justify-content: space-between;
+    line-height: 26px;
+    margin-bottom: 24px;
+}
+.confirm-lavel {
+    font-weight: 700;
+}
+.total {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+}
