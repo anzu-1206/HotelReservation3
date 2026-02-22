@@ -39,7 +39,6 @@ class RoomsController < ApplicationController
   end
 
   def destroy
-    binding.pry
     @room = Room.find(params[:id])
     @room.destroy
     flash[:notice] = "スケジュールを削除しました"

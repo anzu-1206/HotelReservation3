@@ -42,7 +42,7 @@
 
             <div class="show-to-reservation">
                 <div class="reservation-box">
-                    <%= form_with model: @reservation, url: confirm_reservations_path(room_id: @room.id), method: :post, data: { turbo: false } do |f| %>
+                    <%= form_with model: @reservation, url: confirm_reservations_path(room_id: @room.id), method: :post, data: { turbo: false }, local: true do |f| %>
                         <%= f.hidden_field :room_id, value: @room.id %>
                         <ul class="ul-reservation">
                             <li class="li-reservation">
@@ -67,10 +67,10 @@
                             </li>
                         </ul>
                     
-                        <% if admin_signed_in? %>
+                        <% if user_signed_in? %>
                             <%= f.submit "予約する", :class =>"show-reservation" %>
                         <% else %>
-                            <%= link_to "ログイン", new_admin_session_path, :class =>"show-login" %>
+                            <%= link_to "ログイン", new_user_session_path, :class =>"show-login" %>
                         <% end %>
                     <% end %>
                 </div>

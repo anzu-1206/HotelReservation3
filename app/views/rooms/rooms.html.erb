@@ -22,7 +22,7 @@
                                         <% @rooms.each do |room| %>
                                                 <tr>
                                                         <td class="td"><%= image_tag room.image, size: "100x100" if room.image.attached? %></td>
-                                                        <td class="td"><a href=""><%= room.name %></a></td>
+                                                        <td class="td"><%= link_to room.name, room_path(room) %></td>
                                                         <td class="td"><%= room.introduction %></td>
                                                         <td class="td">￥<%= room.fee.to_fs(:delimited) %>~</td>
                                                         <td class="td"><%= room.created_at.to_fs(:datetime_jp) %></td>

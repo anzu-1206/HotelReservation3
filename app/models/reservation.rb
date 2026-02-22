@@ -1,7 +1,7 @@
 class Reservation < ApplicationRecord
     require "date"
 
-    belongs_to :admin
+    belongs_to :user
     belongs_to :room, dependent: :destroy
 
     validates :checkin, presence: true

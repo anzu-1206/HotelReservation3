@@ -1,6 +1,6 @@
 class ReservationsController < ApplicationController
   def index
-    @reservations = current_admin.reservations
+    @reservations = current_user.reservations
   end
 
   def new
@@ -9,8 +9,8 @@ class ReservationsController < ApplicationController
 
   def create
     @reservation = Reservation.new(reservation_params)
-    @user = current_admin
-    @reservation.admin_id = @user.id
+    @user = current_user
+    @reservation.user_id = @user.id
 
     @room = Room.find(@reservation.room_id)
     @q = Room.ransack(params[:q])
@@ -51,8 +51,8 @@ class ReservationsController < ApplicationController
     # 予約データを作成（保存はしない）
     @reservation = Reservation.new(reservation_params)
     # ユーザーデータの取得
-    @user = current_admin
-    @reservation.admin_id = @user.id
+    @user = current_user
+    @reservation.user_id = @user.id
 
     @room = Room.find(@reservation.room_id)
     @q = Room.ransack(params[:q])
@@ -67,6 +67,6 @@ end
 private
 
 def reservation_params
-  params.require(:reservation).permit(:room_id, :checkin, :checkout, :people, :admin_id, :total_price)
+  params.require(:reservation).permit(:room_id, :checkin, :checkout, :people, :user_id, :total_price)
 end
 end
